@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aubergine: #2c1f33;
+  --color-aubergine-deep: #211727;
+  --color-gold: #b9a38b;
+  --color-sage: #aea989;
+  --color-ivory: #f5f1eb;
+  --font-display: "Manrope Variable", sans-serif;
+  --font-sans: "Manrope Variable", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+.on-light :focus-visible { outline-color: var(--color-aubergine); }
+::selection { background: var(--color-gold); color: var(--color-aubergine); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.marquee { animation: marquee 22s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
