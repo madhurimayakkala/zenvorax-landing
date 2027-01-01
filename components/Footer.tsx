@@ -1,7 +1,8 @@
+
 "use client";
 import SeamHeading from "./SeamHeading";
 import MagneticLink from "./MagneticLink";
-import { LINKEDIN_URL, NAV, WHATSAPP_URL } from "@/lib/site";
+import { LINKEDIN_URL, NAV, EMAIL_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -13,8 +14,8 @@ export default function Footer() {
             Tell us what you&apos;re building. We&apos;ll figure out the rest together.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <MagneticLink href={WHATSAPP_URL} external>
-              Start a conversation on WhatsApp
+            <MagneticLink href={EMAIL_URL}>
+              Start a conversation
             </MagneticLink>
             <MagneticLink href={LINKEDIN_URL} external variant="outline">
               LinkedIn

@@ -1,7 +1,8 @@
+
 "use client";
 import { motion } from "framer-motion";
 import MagneticLink from "./MagneticLink";
-import { WHATSAPP_URL } from "@/lib/site";
+import { EMAIL_URL } from "@/lib/site";
 import { DUR, EASE } from "@/lib/motion";
 
 const lines = [
@@ -40,7 +41,7 @@ export default function Hero() {
             Web applications, AI automation and UI/UX design for businesses and product teams.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
-            <MagneticLink href={WHATSAPP_URL} external>
+            <MagneticLink href={EMAIL_URL}>
               Start a Project
             </MagneticLink>
             <MagneticLink href="#services" variant="outline" arrow="down">

@@ -1,8 +1,9 @@
+
 "use client";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { NAV, WHATSAPP_URL } from "@/lib/site";
+import { NAV, EMAIL_URL } from "@/lib/site";
 import { DUR, EASE } from "@/lib/motion";
 
 export default function Navbar() {
@@ -59,9 +60,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={EMAIL_URL}
             className="border border-gold px-4 py-2 transition-colors hover:bg-gold hover:text-aubergine"
           >
             Start a Project
@@ -101,11 +100,10 @@ export default function Navbar() {
             className="overflow-hidden bg-aubergine md:hidden"
           >
             <div className="flex flex-col px-5 pt-8">
-              {[...NAV, { id: "wa", label: "Start a Project" }].map((l, i) => (
+              {[...NAV, { id: "email", label: "Start a Project" }].map((l, i) => (
                 <motion.a
                   key={l.id}
-                  href={l.id === "wa" ? WHATSAPP_URL : `#${l.id}`}
-                  {...(l.id === "wa" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  href={l.id === "email" ? EMAIL_URL : `#${l.id}`}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
