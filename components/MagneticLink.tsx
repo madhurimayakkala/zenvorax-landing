@@ -10,7 +10,13 @@ type Props = {
   arrow?: "down" | "out";
 };
 
-export default function MagneticLink({ href, children, variant = "solid", external, arrow = "out" }: Props) {
+export default function MagneticLink({
+  href,
+  children,
+  variant = "solid",
+  external,
+  arrow = "out",
+}: Props) {
   const reduced = useReducedMotion();
   const x = useSpring(useMotionValue(0), SPRING);
   const y = useSpring(useMotionValue(0), SPRING);
@@ -21,7 +27,10 @@ export default function MagneticLink({ href, children, variant = "solid", extern
     x.set((e.clientX - r.left - r.width / 2) * 0.25);
     y.set((e.clientY - r.top - r.height / 2) * 0.35);
   };
-  const reset = () => { x.set(0); y.set(0); };
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
     <motion.a
@@ -40,11 +49,22 @@ export default function MagneticLink({ href, children, variant = "solid", extern
       {children}
       <span aria-hidden className="relative block size-4 overflow-hidden">
         {[0, 1].map((i) => (
-          <svg key={i} viewBox="0 0 16 16" className={`absolute inset-0 transition-transform duration-500 ${
-            arrow === "out"
-              ? i ? "-translate-x-full translate-y-full group-hover:translate-x-0 group-hover:translate-y-0" : "group-hover:translate-x-full group-hover:-translate-y-full"
-              : i ? "-translate-y-full group-hover:translate-y-0" : "group-hover:translate-y-full"
-          }`} fill="none" stroke="currentColor" strokeWidth="1.6">
+          <svg
+            key={i}
+            viewBox="0 0 16 16"
+            className={`absolute inset-0 transition-transform duration-500 ${
+              arrow === "out"
+                ? i
+                  ? "-translate-x-full translate-y-full group-hover:translate-x-0 group-hover:translate-y-0"
+                  : "group-hover:translate-x-full group-hover:-translate-y-full"
+                : i
+                  ? "-translate-y-full group-hover:translate-y-0"
+                  : "group-hover:translate-y-full"
+            }`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          >
             <path d={arrow === "out" ? "M3 13 13 3M5 3h8v8" : "M8 2v12M3 9l5 5 5-5"} />
           </svg>
         ))}

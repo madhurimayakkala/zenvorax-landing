@@ -20,6 +20,6 @@ Until it is set, WhatsApp opens with the enquiry prefilled and the visitor choos
 - Motion: shared easing and timing in `lib/motion.ts`; reduced-motion preferences are respected
 
 ## Structure
-- `components/` sections and `MagneticLink`
-- `components/art/` service illustrations (`ZBackdrop` is the page-long Z)
+- `components/` page sections, `MagneticLink` and `ZBackdrop` (the page-long Z)
+- `components/art/` service illustrations
 - `lib/` links and motion tokens

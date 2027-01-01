@@ -6,10 +6,34 @@ import ServiceArt, { type ArtKind } from "./art/ServiceArt";
 import { DUR, EASE } from "@/lib/motion";
 
 const services: { kind: ArtKind; title: string; text: string; tags: string; span: string }[] = [
-  { kind: "web", title: "Web Development", text: "Fast, responsive web applications with clean, maintainable code.", tags: "Next.js / TypeScript / APIs", span: "lg:col-span-7" },
-  { kind: "ai", title: "AI & Python Automation", text: "Repetitive workflows handled by software, so your team can focus on decisions.", tags: "Python / LLMs / Integrations", span: "lg:col-span-5" },
-  { kind: "design", title: "UI/UX Design", text: "Clear interfaces shaped around how your users actually work.", tags: "Research / Wireframes / Prototypes", span: "lg:col-span-5" },
-  { kind: "product", title: "Product Engineering", text: "From first idea to launch and iteration, built as one product.", tags: "MVPs / Architecture / Delivery", span: "lg:col-span-7" },
+  {
+    kind: "web",
+    title: "Web Development",
+    text: "Fast, responsive web applications with clean, maintainable code.",
+    tags: "Next.js / TypeScript / APIs",
+    span: "lg:col-span-7",
+  },
+  {
+    kind: "ai",
+    title: "AI & Python Automation",
+    text: "Repetitive workflows handled by software, so your team can focus on decisions.",
+    tags: "Python / LLMs / Integrations",
+    span: "lg:col-span-5",
+  },
+  {
+    kind: "design",
+    title: "UI/UX Design",
+    text: "Clear interfaces shaped around how your users actually work.",
+    tags: "Research / Wireframes / Prototypes",
+    span: "lg:col-span-5",
+  },
+  {
+    kind: "product",
+    title: "Product Engineering",
+    text: "From first idea to launch and iteration, built as one product.",
+    tags: "MVPs / Architecture / Delivery",
+    span: "lg:col-span-7",
+  },
 ];
 
 function Service({ s }: { s: (typeof services)[number] }) {
@@ -27,7 +51,13 @@ function Service({ s }: { s: (typeof services)[number] }) {
   };
 
   return (
-    <motion.article initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: DUR.base, ease: EASE }} className={`group relative z-20 flex h-full flex-col border-t border-aubergine pt-4 ${s.span}`}>
+    <motion.article
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: DUR.base, ease: EASE }}
+      className={`group relative z-20 flex h-full flex-col border-t border-aubergine pt-4 ${s.span}`}
+    >
       <h3 className="font-display text-2xl font-bold leading-tight md:text-3xl">{s.title}</h3>
       <p className="mt-2 max-w-lg text-sm text-aubergine/80 md:text-base">{s.text}</p>
       <p className="mt-2 text-xs font-semibold text-aubergine/70">{s.tags}</p>
@@ -43,8 +73,17 @@ function Service({ s }: { s: (typeof services)[number] }) {
           <span className="block h-44 sm:h-52 [&>svg]:h-full">
             <ServiceArt kind={s.kind} play={seen && !replaying} loop={visible && !reduced} />
           </span>
-          <span aria-hidden className="flex h-9 items-center justify-end gap-2 text-xs font-bold motion-reduce:invisible">
-            <motion.span className="size-2 bg-aubergine" animate={visible && !reduced ? { rotate: [0, 90, 90], scale: [1, 1.35, 1] } : undefined} transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1 }} />
+          <span
+            aria-hidden
+            className="flex h-9 items-center justify-end gap-2 text-xs font-bold motion-reduce:invisible"
+          >
+            <motion.span
+              className="size-2 bg-aubergine"
+              animate={
+                visible && !reduced ? { rotate: [0, 90, 90], scale: [1, 1.35, 1] } : undefined
+              }
+              transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1 }}
+            />
             <span className="[@media(hover:hover)]:hidden">Tap to replay</span>
             <span className="hidden [@media(hover:hover)]:inline">Hover to replay</span>
           </span>
@@ -59,9 +98,13 @@ export default function Services() {
     <section id="services" className="on-light relative scroll-mt-16 bg-ivory text-aubergine">
       <SeamHeading from="dark" lines={["What we", "build."]} />
       <div className="px-5 pb-14 pt-6 md:px-10">
-        <p className="relative z-20 mb-10 max-w-xs text-aubergine/80 lg:ml-auto">Four services that work on their own or together.</p>
+        <p className="relative z-20 mb-10 max-w-xs text-aubergine/80 lg:ml-auto">
+          Four services that work on their own or together.
+        </p>
         <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
-          {services.map((s) => <Service key={s.kind} s={s} />)}
+          {services.map((s) => (
+            <Service key={s.kind} s={s} />
+          ))}
         </div>
       </div>
     </section>
